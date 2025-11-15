@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: soc-sandbox
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api:/app
+      - sandbox-artifacts:/tmp/artifacts
+      - sandbox-results:/tmp/results
+      - sandbox-captures:/tmp/captures
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SANDBOX_TIMEOUT=300
+      - MAX_FILE_SIZE=104857600  # 100MB
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      - sandbox-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  sandbox-artifacts:
+  sandbox-results:
+  sandbox-captures:
+
+networks:
+  sandbox-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

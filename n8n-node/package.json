@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-soc-ai-agent",
+  "version": "1.0.0",
+  "description": "AI-powered SOC agent with adaptive learning and zero-day detection",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "security",
+    "soc",
+    "threat-detection",
+    "ai",
+    "llm"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "SOC AI Agent",
+    "email": "admin@example.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/n8n-nodes-soc-ai-agent.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials",
+    "lintfix": "eslint nodes credentials --fix",
+    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OpenAiApi.credentials.js",
+      "dist/credentials/DeepSeekApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AiSocAgent/AiSocAgent.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^18.16.0",
+    "@types/dockerode": "^3.3.23",
+    "@typescript-eslint/parser": "^5.0.0",
+    "eslint": "^8.0.0",
+    "eslint-plugin-n8n-nodes-base": "^1.0.0",
+    "gulp": "^4.0.2",
+    "n8n-workflow": "^1.0.0",
+    "prettier": "^2.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "n8n-core": "^1.0.0",
+    "openai": "^4.20.0",
+    "axios": "^1.6.0",
+    "dockerode": "^4.0.2",
+    "tar-stream": "^3.1.7"
+  }
+}

@@ -1,0 +1,41 @@
+FROM ubuntu:22.04
+
+# Prevent interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    nodejs \
+    npm \
+    chromium-browser \
+    wget \
+    curl \
+    file \
+    net-tools \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip3 install --no-cache-dir \
+    playwright==1.41.0 \
+    psutil==5.9.7
+
+# Install Playwright browsers
+RUN playwright install chromium
+
+# Create app directory
+WORKDIR /app
+
+# Copy standalone executors
+COPY api/executors/standalone_url_executor.py /app/executors/url_executor.py
+COPY api/executors/standalone_script_executor.py /app/executors/script_executor.py
+
+# Make executors executable
+RUN chmod +x /app/executors/*.py
+
+# Create temp directories
+RUN mkdir -p /tmp/artifacts /tmp/results
+
+# Default command (can be overridden)
+CMD ["python3", "--version"]
